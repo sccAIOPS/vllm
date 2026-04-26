@@ -1,0 +1,98 @@
+@startuml
+title Runtime And Agent State Model
+
+hide methods
+hide stereotypes
+
+class VllmConfig {
+  model_config
+  scheduler_config
+  parallel_config
+}
+
+class EngineCoreRequest {
+  request_id
+  external_req_id
+  params
+}
+
+class Request {
+  request_id
+  status
+  num_prompt_tokens
+}
+
+class RequestState {
+  request_id
+  output_kind
+  prompt_len
+}
+
+class SchedulerOutput {
+  num_scheduled_tokens
+  scheduled_req_ids
+}
+
+class ModelRunnerOutput {
+  token_ids
+  logits
+}
+
+class AgentSession {
+  session_id
+  tenant_id
+  status
+  version
+}
+
+class TaskGraph {
+  graph_id
+  session_id
+  status
+}
+
+class TaskStep {
+  step_id
+  graph_id
+  kind
+  status
+}
+
+class InferenceInvocation {
+  invocation_id
+  step_id
+  request_id
+}
+
+class ToolCallRecord {
+  tool_call_id
+  step_id
+  tool_name
+  idempotency_key
+}
+
+class MemoryItem {
+  memory_id
+  session_id
+  scope
+}
+
+class PolicyDecision {
+  decision_id
+  session_id
+  allow
+}
+
+VllmConfig --> EngineCoreRequest
+EngineCoreRequest --> Request
+Request --> SchedulerOutput
+SchedulerOutput --> ModelRunnerOutput
+Request --> RequestState
+
+AgentSession --> TaskGraph
+TaskGraph --> TaskStep
+TaskStep --> InferenceInvocation
+TaskStep --> ToolCallRecord
+AgentSession --> MemoryItem
+AgentSession --> PolicyDecision
+@enduml

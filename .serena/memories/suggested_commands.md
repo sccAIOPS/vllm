@@ -1,0 +1,27 @@
+- Environment setup:
+  - `uv venv --python 3.12`
+  - `source .venv/bin/activate`
+  - `uv pip install -r requirements/lint.txt`
+  - `pre-commit install`
+- Install package for Python-only changes:
+  - `VLLM_USE_PRECOMPILED=1 uv pip install -e . --torch-backend=auto`
+- Install package when touching C/C++ code too:
+  - `uv pip install -e . --torch-backend=auto`
+- Install test deps:
+  - `uv pip install -r requirements/test/cuda.in`
+  - On x86_64, pinned option: `uv pip install -r requirements/test/cuda.txt`
+- Run tests:
+  - `.venv/bin/python -m pytest tests/path/to/test_file.py -v`
+  - `.venv/bin/python -m pytest tests/path/to/test_file.py -k <pattern> -v`
+- Run lint/format/type-oriented checks:
+  - `pre-commit run`
+  - `pre-commit run --all-files`
+  - `pre-commit run ruff-check --all-files`
+  - `pre-commit run mypy-3.10 --all-files --hook-stage manual`
+- Run entrypoints locally:
+  - `vllm --help`
+  - `vllm serve --help`
+  - `vllm bench --help`
+  - `vllm collect-env`
+- Useful Linux dev commands:
+  - `rg <pattern>`, `rg --files`, `find . -name <name>`, `git status`, `git diff`, `git log --oneline`, `ls`, `cd`, `pwd`

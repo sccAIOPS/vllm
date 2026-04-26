@@ -1,0 +1,20 @@
+@startuml
+title Agent Task State Machine
+
+[*] --> Received
+Received --> Authorized
+Authorized --> Planned
+Planned --> Executing
+Executing --> WaitingOnTool
+Executing --> WaitingOnInference
+WaitingOnTool --> Executing
+WaitingOnInference --> Executing
+Executing --> Completed
+Executing --> Degraded
+Executing --> Cancelled
+Executing --> Failed
+Completed --> [*]
+Degraded --> [*]
+Cancelled --> [*]
+Failed --> [*]
+@enduml

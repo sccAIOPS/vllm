@@ -1,0 +1,6 @@
+- Follow existing Python style with type hints where applicable; `mypy` runs with `check_untyped_defs = true` and `ignore_missing_imports = true`.
+- Linting/style is centered on Ruff. Enabled rule families include pycodestyle (`E`), Pyflakes (`F`), pyupgrade (`UP`), bugbear (`B`), implicit string concat (`ISC`), simplify (`SIM`), isort (`I`), and logging format (`G`).
+- Formatting is handled through Ruff/pre-commit; avoid unrelated reformatting.
+- Preserve existing license headers and module docstring patterns when touching files that already use them.
+- Keep edits minimal, backward-compatible when possible, and aligned with surrounding subsystem patterns.
+- Do not use bare `python3`, `pip`, or `pip install`; use `uv` and `.venv/bin/python` per AGENTS.md.

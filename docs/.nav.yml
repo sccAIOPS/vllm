@@ -43,6 +43,19 @@ nav:
       - contributing/model/tests.md
       - contributing/model/multimodal.md
       - contributing/model/transcription.md
+    - Architecture:
+      - architecture/01-system-overview.md
+      - architecture/02-component-design.md
+      - architecture/03-sequence-flows.md
+      - architecture/04-data-model.md
+      - architecture/05-class-hierarchy.md
+      - architecture/06-communication-model.md
+      - architecture/07-state-machines.md
+      - architecture/08-design-patterns.md
+      - architecture/09-data-structures.md
+      - architecture/10-pitfalls-recommendations.md
+    - Plans:
+      - plans/multi_agent_orchestration.md
     - CI: contributing/ci
     - Design Documents:
       - Plugins:

@@ -1,0 +1,7 @@
+- `vllm/`: core Python package. Key areas include `entrypoints/`, `engine/`, `model_executor/`, `distributed/`, `platforms/`, `plugins/`, `multimodal/`, `reasoning/`, and `v1/`.
+- `csrc/`: CUDA/C++ kernels, bindings, and low-level runtime support.
+- `tests/`: broad pytest suite split by subsystem; includes `entrypoints/`, `distributed/`, `models/`, `plugins/`, `quantization/`, `v1/`, and many focused top-level tests.
+- `benchmarks/`: benchmark scripts and benchmark helpers.
+- `docs/`: user and contributor documentation.
+- `requirements/`: dependency groups for linting, testing, and build flows.
+- `docker/`: container images for GPU/CPU/ROCm and related environments.

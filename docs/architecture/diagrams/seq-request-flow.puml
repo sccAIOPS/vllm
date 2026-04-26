@@ -1,0 +1,29 @@
+@startuml
+title Current vLLM Request Flow
+
+actor Client
+participant "OpenAI API Server" as Api
+participant "OpenAIServing" as Serving
+participant "AsyncLLM" as AsyncLLM
+participant "InputProcessor" as Input
+participant "EngineCoreClient" as CoreClient
+participant "Scheduler" as Scheduler
+participant "Executor" as Executor
+participant "OutputProcessor" as Output
+
+Client -> Api : POST /v1/chat/completions
+Api -> Serving : validate and normalize
+Serving -> AsyncLLM : generate(...)
+AsyncLLM -> Input : process_inputs(...)
+AsyncLLM -> CoreClient : add_request(...)
+
+loop scheduling step
+  CoreClient -> Scheduler : schedule batch
+  Scheduler -> Executor : execute_model(batch)
+  Executor --> Scheduler : model outputs
+end
+
+CoreClient -> Output : process engine outputs
+Output --> Api : streaming deltas / final output
+Api --> Client : SSE / JSON response
+@enduml

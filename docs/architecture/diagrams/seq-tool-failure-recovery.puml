@@ -1,0 +1,34 @@
+@startuml
+title Tool Failure Recovery Flow
+
+actor Client
+participant "Agent Gateway" as Gateway
+participant "Orchestrator" as Orch
+participant "Tool Runner" as Tools
+participant "Policy Engine" as Policy
+participant "Memory Store" as Memory
+participant "vLLM Adapter" as Adapter
+
+Client -> Gateway : submit turn
+Gateway -> Orch : execute turn
+Orch -> Tools : run tool(step_id, timeout)
+Tools --> Orch : timeout / error
+Orch -> Policy : retry, degrade, or fail?
+
+alt retry allowed
+  Policy --> Orch : retry once
+  Orch -> Tools : retry tool
+  Tools --> Orch : result or error
+else degrade allowed
+  Policy --> Orch : degrade
+  Orch -> Memory : persist tool failure details
+  Orch -> Adapter : ask model to continue without tool
+  Adapter --> Orch : degraded answer
+else fail
+  Policy --> Orch : fail request
+  Orch -> Memory : persist terminal failure
+end
+
+Orch --> Gateway : status update / final state
+Gateway --> Client : final response
+@enduml

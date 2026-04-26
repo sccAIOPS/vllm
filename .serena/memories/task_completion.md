@@ -1,0 +1,5 @@
+- After code changes, run the narrowest relevant validation first: targeted pytest file/test, then the closest lint/type checks.
+- Preferred validation commands come from AGENTS.md: `pre-commit run`, specific hooks like `pre-commit run ruff-check --all-files`, and pytest via `.venv/bin/python -m pytest ... -v`.
+- If only a small slice changed, favor focused test files under `tests/` instead of broad suites.
+- Do not finish a task without at least one executable validation step when the environment supports it.
+- Keep PR-worthy work non-trivial and ensure a human can explain, review, and defend each changed line.

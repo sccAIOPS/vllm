@@ -1,0 +1,37 @@
+@startuml
+title Proposed Multi-Agent Turn Flow
+
+actor Client
+participant "Agent Gateway" as Gateway
+participant "Policy Engine" as Policy
+participant "Memory Store" as Memory
+participant "Orchestrator" as Orch
+participant "Planner" as Planner
+participant "Tool Runner" as Tools
+participant "vLLM Adapter" as Adapter
+participant "vLLM API Server" as Vllm
+
+Client -> Gateway : submit turn
+Gateway -> Policy : authorize and budget check
+Policy --> Gateway : allow
+Gateway -> Memory : load session
+Gateway -> Orch : normalized turn + state
+Orch -> Planner : plan next steps
+Planner --> Orch : bounded task graph
+
+loop each step
+  alt tool step
+    Orch -> Tools : execute tool
+    Tools --> Orch : structured tool result
+  else inference step
+    Orch -> Adapter : invoke inference
+    Adapter -> Vllm : chat/completions request
+    Vllm --> Adapter : streamed or final tokens
+    Adapter --> Orch : model result
+  end
+  Orch -> Memory : persist step outcome
+end
+
+Orch --> Gateway : final answer + trace ids
+Gateway --> Client : streamed updates / final response
+@enduml

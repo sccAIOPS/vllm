@@ -1,0 +1,47 @@
+@startuml
+title Serving Components And Proposed Agent Boundary
+top to bottom direction
+
+package "Current vLLM Serving Stack" {
+  [CLI / API Server] as Api
+  [Serving Facade] as Serving
+  [AsyncLLM / LLMEngine] as Engine
+  [InputProcessor] as Input
+  [EngineCoreClient] as Client
+  [Scheduler] as Scheduler
+  [Executor] as Executor
+  [OutputProcessor] as Output
+}
+
+package "Proposed Agent Components" {
+  [Agent Gateway] as AgentGateway
+  [Orchestrator] as Orch
+  [Planner] as Planner
+  [Policy Engine] as Policy
+  [Tool Runner] as Tools
+  [Memory Store] as Memory
+  [vLLM Adapter] as Adapter
+}
+
+Api --> Serving
+Serving --> Engine
+Engine --> Input
+Engine --> Client
+Client --> Scheduler
+Scheduler --> Executor
+Executor --> Output
+
+AgentGateway --> Policy
+AgentGateway --> Memory
+AgentGateway --> Orch
+Orch --> Planner
+Orch --> Tools
+Orch --> Memory
+Orch --> Adapter
+Adapter --> Api
+
+note right of Scheduler
+Hot path.
+Do not place slow tool or policy logic here.
+end note
+@enduml

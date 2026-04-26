@@ -1,0 +1,27 @@
+@startuml
+title vLLM Multi-Agent System Context
+left to right direction
+
+actor "Client Application" as Client
+actor "Operator" as Operator
+rectangle "vLLM Multi-Agent System" as System {
+  rectangle "Agent Gateway" as Gateway
+  rectangle "Orchestrator" as Orchestrator
+  rectangle "Policy / Tool / Memory Services" as Services
+  rectangle "vLLM Serving Runtime" as Vllm
+}
+cloud "External Tools" as Tools
+database "Session / Memory Store" as Store
+cloud "Metrics / Traces / Logs" as Telemetry
+
+Client --> Gateway : turn requests
+Gateway --> Orchestrator : normalized turn
+Orchestrator --> Services : policy, tools, memory
+Orchestrator --> Vllm : inference calls
+Services --> Tools : RPC / HTTP
+Services --> Store : read / write
+Gateway --> Telemetry : access logs
+Orchestrator --> Telemetry : traces and metrics
+Vllm --> Telemetry : runtime metrics
+Operator --> Telemetry : observe and alert
+@enduml

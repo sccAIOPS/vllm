@@ -1,0 +1,21 @@
+@startuml
+title Inference Request State Machine
+
+[*] --> Received
+Received --> Validated
+Validated --> Queued
+Queued --> Running
+Running --> Streaming
+Streaming --> Finished
+
+Queued --> Aborted
+Running --> Aborted
+Running --> Failed
+Streaming --> Failed
+Queued --> WaitingForInput
+WaitingForInput --> Queued
+Running --> Queued : preempted / rescheduled
+Finished --> [*]
+Aborted --> [*]
+Failed --> [*]
+@enduml

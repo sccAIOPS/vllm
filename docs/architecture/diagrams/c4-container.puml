@@ -1,0 +1,43 @@
+@startuml
+title vLLM Multi-Agent System Containers
+left to right direction
+
+actor "Client" as Client
+
+rectangle "Control Plane" {
+  rectangle "Agent Gateway" as Gateway
+  rectangle "Orchestrator" as Orchestrator
+  rectangle "Policy Engine" as Policy
+  rectangle "Tool Runner" as ToolRunner
+  database "Session Store" as SessionStore
+  rectangle "vLLM Adapter" as Adapter
+}
+
+rectangle "Inference Plane" {
+  rectangle "OpenAI API Server" as ApiServer
+  rectangle "AsyncLLM / LLMEngine" as EngineFacade
+  rectangle "EngineCoreClient" as CoreClient
+  rectangle "Scheduler" as Scheduler
+  rectangle "Executors" as Executors
+  rectangle "Workers / GPUs" as Workers
+  rectangle "KV Connectors / Offload" as Connectors
+}
+
+Client --> Gateway : turn request
+Gateway --> Policy : authorize
+Gateway --> SessionStore : load session
+Gateway --> Orchestrator : execute turn
+Orchestrator --> ToolRunner : run tool steps
+Orchestrator --> SessionStore : persist step state
+Orchestrator --> Adapter : inference steps
+Adapter --> ApiServer : OpenAI-compatible HTTP
+
+ApiServer --> EngineFacade
+EngineFacade --> CoreClient
+CoreClient --> Scheduler
+Scheduler --> Executors
+Executors --> Workers
+Scheduler --> Connectors
+
+ToolRunner --> SessionStore : write results
+@enduml

@@ -1,0 +1,6 @@
+- vLLM is a high-throughput, memory-efficient LLM inference and serving engine.
+- Primary language is Python; performance-critical paths also use CUDA/C++ under csrc/.
+- Main package is vllm/ with serving, engine, distributed, model execution, plugins, and hardware/platform support.
+- Supported local platform here is Linux.
+- Console entrypoint is `vllm` via `vllm.entrypoints.cli.main:main`.
+- Main developer docs constraints come from AGENTS.md: use `uv`, avoid bare `python3`/`pip`, and keep changes substantive.

@@ -1,0 +1,28 @@
+@startuml
+title Communication Model
+left to right direction
+
+rectangle "Client" as Client
+rectangle "Agent Gateway" as Gateway
+rectangle "Orchestrator" as Orch
+rectangle "Policy Engine" as Policy
+rectangle "Tool Runner" as Tools
+database "Memory Store" as Memory
+rectangle "vLLM API Server" as Api
+rectangle "AsyncLLM / Engine" as Engine
+rectangle "Engine Core" as Core
+rectangle "Executors / Workers" as Workers
+rectangle "KV Connectors" as Connectors
+
+Client --> Gateway : HTTP / streaming
+Gateway --> Orch : RPC / function call
+Orch --> Policy : policy RPC
+Orch --> Tools : task RPC / queue
+Orch --> Memory : database client
+Orch --> Api : HTTP
+Api --> Engine : in-process async
+Engine --> Core : ZMQ / local call
+Core --> Workers : MQ / shared memory
+Core --> Connectors : connector RPC
+Workers --> Workers : NCCL / device comms
+@enduml

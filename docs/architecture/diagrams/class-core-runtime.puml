@@ -1,0 +1,53 @@
+@startuml
+title Core Runtime And Proposed Agent Interfaces
+
+abstract class EngineCoreClient
+class InprocClient
+class SyncMPClient
+class AsyncMPClient
+class LLMEngine
+class AsyncLLM
+class InputProcessor
+class OutputProcessor
+class Scheduler
+class AsyncScheduler
+abstract class Executor
+class UniProcExecutor
+class MultiprocExecutor
+class RayDistributedExecutor
+class RayExecutorV2
+
+interface AgentGateway
+interface Orchestrator
+interface Planner
+interface PolicyEngine
+interface ToolRunner
+interface MemoryStore
+interface VllmAdapter
+
+EngineCoreClient <|-- InprocClient
+EngineCoreClient <|-- SyncMPClient
+EngineCoreClient <|-- AsyncMPClient
+
+LLMEngine --> InputProcessor
+LLMEngine --> OutputProcessor
+LLMEngine --> EngineCoreClient
+AsyncLLM --> EngineCoreClient
+
+Scheduler <|-- AsyncScheduler
+Executor <|-- UniProcExecutor
+Executor <|-- MultiprocExecutor
+Executor <|-- RayDistributedExecutor
+Executor <|-- RayExecutorV2
+
+EngineCoreClient --> Scheduler
+Scheduler --> Executor
+
+AgentGateway --> Orchestrator
+Orchestrator --> Planner
+Orchestrator --> PolicyEngine
+Orchestrator --> ToolRunner
+Orchestrator --> MemoryStore
+Orchestrator --> VllmAdapter
+VllmAdapter --> AsyncLLM
+@enduml
